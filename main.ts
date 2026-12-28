@@ -22,6 +22,17 @@ if (line.trim() !== line || line.includes("\n") || line.includes("\t") || line.i
   throw new Error("entry must be a single clean line, unpadded");
 }
 
+// The concrete details are the joke: both timestamps, the whispered
+// promise, and the punchline closing the line must survive any edit.
+for (const required of ["11:47", "just one bite", "cheesecake", "11:49"]) {
+  if (!line.includes(required)) {
+    throw new Error(`entry is missing required detail: ${required}`);
+  }
+}
+if (!line.endsWith("with a bigger fork.")) {
+  throw new Error("entry must end on the punchline: with a bigger fork.");
+}
+
 const output = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, line, "utf8");
